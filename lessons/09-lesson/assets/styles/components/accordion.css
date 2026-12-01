@@ -1,0 +1,165 @@
+
+/* ==============================
+   ACCORDION
+============================== */
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+/* Accordion item */
+
+.accordion__item {
+  overflow: hidden;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.accordion__item:hover {
+  border-color: #a5b4fc;
+}
+
+
+/* Accordion heading */
+
+.accordion__heading {
+  font-size: inherit;
+}
+
+
+/* Accordion trigger */
+
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  padding: 20px;
+
+  background: transparent;
+  color: var(--color-text);
+  border: none;
+
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: color var(--transition);
+}
+
+.accordion__trigger:hover {
+  color: var(--color-primary);
+}
+
+.accordion__trigger:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-md);
+}
+
+
+/* Accordion icon */
+
+.accordion__icon {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 18px;
+  height: 18px;
+
+  color: var(--color-muted);
+
+  transition: transform var(--transition);
+}
+
+.accordion__icon::before,
+.accordion__icon::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 14px;
+  height: 2px;
+
+  background: currentColor;
+  border-radius: 2px;
+
+  transform: translate(-50%, -50%);
+
+  transition: transform var(--transition);
+}
+
+.accordion__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+
+/* Accordion content */
+
+.accordion__content {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    grid-template-rows var(--transition),
+    opacity var(--transition),
+    visibility var(--transition);
+}
+
+.accordion__body {
+  min-height: 0;
+  overflow: hidden;
+
+  padding: 0 20px;
+
+  color: var(--color-muted);
+  font-size: 14px;
+
+  transition: padding var(--transition);
+}
+
+
+/* Accordion active state */
+
+.accordion__item--active {
+  background: #fafaff;
+  border-color: var(--color-primary);
+}
+
+.accordion__item--active .accordion__trigger {
+  color: var(--color-primary);
+}
+
+.accordion__item--active .accordion__content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.accordion__item--active .accordion__body {
+  padding-bottom: 20px;
+}
+
+.accordion__item--active .accordion__icon {
+  color: var(--color-primary);
+  transform: rotate(180deg);
+}
+
+.accordion__item--active .accordion__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}

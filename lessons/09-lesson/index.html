@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./assets/styles/index.css">
+  <title>Lesson #9</title>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <h1>Lesson #9</h1>
+
+    <!-- Модальные окна -->
+
+    <section class="section">
+      <span class="section__label">01 / Components</span>
+
+      <h1 class="section__title">Модальные окна</h1>
+
+      <p class="section__description">
+        Интерактивные диалоговые окна.
+      </p>
+
+      <div class="section__actions">
+        <button class="button" type="button" data-modal-open="modal-info">
+          Подробнее
+        </button>
+
+        <button class="button button--secondary" type="button" data-modal-open="modal-confirm">
+          Подтверждение
+        </button>
+      </div>
+    </section>
+
+
+    <!-- Аккордион -->
+
+    <section class="section">
+      <span class="section__label">02 / Components</span>
+
+      <h2 class="section__title">Аккордион</h2>
+
+      <p class="section__description">
+        Часто задаваемые вопросы.
+      </p>
+
+      <div class="accordion">
+
+        <!-- Элемент аккордиона №1 -->
+
+        <div class="accordion__item">
+
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false"
+              aria-controls="accordion-panel-1">
+              Что такое HTML?
+
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+
+          <div class="accordion__content" id="accordion-panel-1" aria-hidden="true" inert>
+            <div class="accordion__body">
+              HTML — язык гипертекстовой разметки,
+              который определяет структуру и содержимое
+              веб-страницы.
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- Элемент аккордиона №2 -->
+
+        <div class="accordion__item">
+
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false"
+              aria-controls="accordion-panel-2">
+              Для чего нужен CSS?
+
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+
+          <div class="accordion__content" id="accordion-panel-2" aria-hidden="true" inert>
+            <div class="accordion__body">
+              CSS отвечает за внешний вид веб-страницы:
+              цвета, размеры, расположение элементов,
+              адаптивность и анимации.
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- Элемент аккордиона №3 -->
+
+        <div class="accordion__item">
+
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" data-accordion-trigger aria-expanded="false"
+              aria-controls="accordion-panel-3">
+              Как работает JavaScript?
+
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+
+          <div class="accordion__content" id="accordion-panel-3" aria-hidden="true" inert>
+            <div class="accordion__body">
+              JavaScript позволяет управлять элементами
+              страницы, обрабатывать события, получать
+              данные с сервера и создавать интерактивные
+              интерфейсы.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- Модальное окно №1 -->
+
+  <div class="modal" id="modal-info" role="dialog" aria-modal="true" aria-labelledby="modal-info-title"
+    aria-hidden="true" inert>
+
+    <div class="modal__overlay" data-modal-close></div>
+
+    <div class="modal__dialog">
+
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+        &times;
+      </button>
+
+      <div class="modal__badge">Информация</div>
+
+      <h2 class="modal__title" id="modal-info-title">
+        Добро пожаловать!
+      </h2>
+
+      <p class="modal__description">
+        Это простое модальное окно, которое можно использовать
+        для отображения дополнительной информации,
+        уведомлений или другого контента.
+      </p>
+
+      <div class="modal__actions">
+        <button class="button button--secondary" type="button" data-modal-close>
+          Закрыть
+        </button>
+
+        <button class="button" type="button" data-modal-close>
+          Понятно
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Модальное окно №2 -->
+
+  <div class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title"
+    aria-hidden="true" inert>
+
+    <div class="modal__overlay" data-modal-close></div>
+
+    <div class="modal__dialog">
+
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+        &times;
+      </button>
+
+      <div class="modal__badge modal__badge--danger">
+        Подтверждение
+      </div>
+
+      <h2 class="modal__title" id="modal-confirm-title">
+        Удалить элемент?
+      </h2>
+
+      <p class="modal__description">
+        Вы действительно хотите удалить этот элемент?
+        Данное действие невозможно будет отменить.
+      </p>
+
+      <div class="modal__actions">
+
+        <button class="button button--secondary" type="button" data-modal-close>
+          Отмена
+        </button>
+
+        <button class="button button--danger" type="button" data-modal-confirm>
+          Удалить
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <script src="./assets/scripts/main.js"></script>
+</body>
+
+</html>
