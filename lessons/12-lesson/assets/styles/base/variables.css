@@ -1,0 +1,26 @@
+/* ==============================
+   VARIABLES
+============================== */
+
+:root {
+  --color-background: #f5f6fa;
+  --color-surface: #ffffff;
+
+  --color-text: #18181b;
+  --color-muted: #71717a;
+  --color-border: #e4e4e7;
+
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --transition: 250ms ease;
+
+  --shadow:
+    0 20px 60px rgba(0, 0, 0, 0.12);
+}

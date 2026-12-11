@@ -1,0 +1,57 @@
+
+/* ==============================
+   CONTAINER
+============================== */
+
+.container {
+  width: min(100% - 32px, 760px);
+  margin: 60px auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* ==============================
+   SECTION
+============================== */
+
+.section {
+  padding: 32px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.section__label {
+  display: inline-block;
+  margin-bottom: 12px;
+
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section__title {
+  margin-bottom: 8px;
+
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.section__description {
+  margin-bottom: 24px;
+  color: var(--color-muted);
+}
+
+.section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

@@ -1,0 +1,38 @@
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+  .container {
+    margin: 24px auto;
+  }
+
+  .section {
+    padding: 20px;
+  }
+
+  .section__title {
+    font-size: 24px;
+  }
+
+  .section__actions .button {
+    flex: 1 1 100%;
+  }
+
+  .modal__dialog {
+    padding: 24px;
+  }
+
+  .modal__actions .button {
+    flex: 1;
+  }
+
+  .accordion__trigger {
+    padding: 16px;
+  }
+
+  .accordion__body {
+    padding-inline: 16px;
+  }
+}

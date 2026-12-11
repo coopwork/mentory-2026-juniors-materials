@@ -1,0 +1,60 @@
+
+/* ==============================
+   BUTTON
+============================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 10px 22px;
+
+  background: var(--color-primary);
+  color: #ffffff;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.button:hover {
+  background: var(--color-primary-hover);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+
+/* Secondary button */
+
+.button--secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.button--secondary:hover {
+  background: var(--color-background);
+  border-color: #a1a1aa;
+}
+
+
+/* Danger button */
+
+.button--danger {
+  background: var(--color-danger);
+}
+
+.button--danger:hover {
+  background: var(--color-danger-hover);
+}
