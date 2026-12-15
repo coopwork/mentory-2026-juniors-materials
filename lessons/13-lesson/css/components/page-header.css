@@ -1,0 +1,9 @@
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); margin-bottom: 24px; }
+.eyebrow { display: flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: .68rem; font-weight: 750; letter-spacing: .10em; margin-bottom: 8px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+.page-header h1 { font-size: clamp(2rem, 3.2vw, 2.65rem); font-weight: 800; letter-spacing: -.055em; }
+.page-header__dot { color: var(--accent-text); }
+.page-header__description { margin-top: 7px; color: var(--text-secondary); max-width: 60ch; }
+.date-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 12px; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-pill); color: var(--text-secondary); white-space: nowrap; font-size: var(--text-xs); margin-top: 4px; }
+.date-pill .icon { width: 16px; height: 16px; color: var(--accent-text); }
+@media (max-width: 600px) { .page-header { flex-direction: column; gap: 10px; } .date-pill { margin: 0; } }

@@ -1,0 +1,13 @@
+.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.stat-card { min-width: 0; padding: 17px 19px 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
+.stat-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; }
+.stat-card__icon { display: grid; place-items: center; flex: 0 0 35px; height: 35px; border-radius: 10px; }
+.stat-card__icon .icon { width: 18px; height: 18px; }
+.stat-card__icon--neutral { color: var(--accent-text); background: var(--accent-soft); }
+.stat-card__icon--active { color: var(--warning); background: var(--warning-soft); }
+.stat-card__icon--success { color: var(--success); background: var(--success-soft); }
+.stat-card__value { display: block; margin-top: 2px; font-size: 2.05rem; line-height: 1.2; letter-spacing: -.05em; font-weight: 750; font-variant-numeric: tabular-nums; }
+.stat-card__hint { display: block; margin-top: 6px; color: var(--text-muted); font-size: var(--text-xs); }
+.stat-card { transition: transform var(--transition), box-shadow var(--transition), background var(--transition); }
+@media (hover: hover) { .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-active); } }
+@media (max-width: 560px) { .overview { gap: 8px; } .stat-card { padding: 12px 9px; } .stat-card__top { flex-direction: column-reverse; gap: 6px; font-size: .75rem; } .stat-card__value { font-size: 1.6rem; } .stat-card__hint { display: none; } }

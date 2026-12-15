@@ -1,0 +1,9 @@
+.todo-filters { display: grid; grid-template-columns: minmax(0,1fr) minmax(150px, 200px); gap: 12px; padding-bottom: 16px; }
+.search { position: relative; min-width: 0; }
+.search .icon { position: absolute; left: 12px; top: 12px; pointer-events: none; color: var(--text-muted); }
+.search .control { padding-left: 39px; }
+.todo-filters__status { display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: var(--radius-md); background: var(--surface-raised); justify-self: start; max-width: 100%; }
+.todo-filters__status button { background: transparent; border: 0; min-height: 38px; padding: 6px 13px; border-radius: 9px; color: var(--text-secondary); font-weight: 600; font-size: var(--text-xs); transition: background var(--transition), color var(--transition), box-shadow var(--transition); }
+.todo-filters__status button:hover { color: var(--accent-text); }
+.todo-filters__status button[aria-pressed='true'] { background: var(--surface); color: var(--accent-text); box-shadow: var(--shadow-active); }
+@media (max-width: 600px) { .todo-filters { grid-template-columns: 1fr; gap: 8px; } .todo-filters__status { justify-self: stretch; } .todo-filters__status button { flex: 1; padding-inline: 5px; } }

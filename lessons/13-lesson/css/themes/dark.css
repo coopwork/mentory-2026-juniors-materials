@@ -1,0 +1,57 @@
+/* Для переключения достаточно изменить data-theme у элемента <html>. */
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #10121a;
+    --surface: #181b26;
+    --surface-raised: #202431;
+    --surface-hover: #262b3b;
+    --border: #2b3041;
+    --border-control: #515b72;
+    --text: #eef0fa;
+    --text-secondary: #c0c7da;
+    --text-muted: #a1abc0;
+    --accent: #a99aff;
+    --accent-hover: #c0b5ff;
+    --accent-text: #bdadff;
+    --accent-soft: #30274f;
+    --on-accent: #17112e;
+    --focus: #b3a4ff;
+    --success: #7fddb0;
+    --success-soft: #20392e;
+    --warning: #f0bd72;
+    --warning-soft: #3b3020;
+    --danger: #ff9bab;
+    --danger-soft: #442632;
+    --shadow: 0 3px 14px rgba(0, 0, 0, .13);
+    --shadow-active: 0 2px 6px rgba(0, 0, 0, .24);
+}
+
+/* Пока JS не запустился, используем системное оформление. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: #10121a;
+        --surface: #181b26;
+        --surface-raised: #202431;
+        --surface-hover: #262b3b;
+        --border: #2b3041;
+        --border-control: #515b72;
+        --text: #eef0fa;
+        --text-secondary: #c0c7da;
+        --text-muted: #a1abc0;
+        --accent: #a99aff;
+        --accent-hover: #c0b5ff;
+        --accent-text: #bdadff;
+        --accent-soft: #30274f;
+        --on-accent: #17112e;
+        --focus: #b3a4ff;
+        --success: #7fddb0;
+        --success-soft: #20392e;
+        --warning: #f0bd72;
+        --warning-soft: #3b3020;
+        --danger: #ff9bab;
+        --danger-soft: #442632;
+        --shadow: 0 3px 14px rgba(0, 0, 0, .13);
+        --shadow-active: 0 2px 6px rgba(0, 0, 0, .24);
+    }
+}
