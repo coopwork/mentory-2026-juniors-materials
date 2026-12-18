@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Focus — Todo App</title>
+    <link rel="shortcut icon" href="./assets/favicon.svg" type="image/x-icon">
+    <link rel="stylesheet" href="./css/index.css">
+    <script defer type="module" src="./js/main.js"></script>
+</head>
+
+<body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-logo" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6" />
+            <path d="M19 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h8" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 10h18" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4m0 4h.01" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+            <path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5 9 9 0 1 0 20.5 14.2Z" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="i-check-circle" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 2.5 2.5L16 9" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 4 4" />
+        </symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24">
+            <path d="m14 5 5 5M4 20l4.5-1 12-12a1.8 1.8 0 0 0 0-2.5l-2-2a1.8 1.8 0 0 0-2.5 0l-12 12L4 20Z" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+            <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" />
+        </symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24">
+            <path d="M4 4h16l2 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-5L4 4Z" />
+            <path d="M2 14h6l2 3h4l2-3h6" />
+        </symbol>
+    </svg>
+    <a class="skip-link" href="#main">Перейти к задачам</a>
+    <header class="header">
+        <div class="header__inner container">
+            <a class="brand" href="./index.html" aria-label="Focus — главная"><span class="brand__mark"><svg
+                        class="icon" aria-hidden="true">
+                        <use href="#i-logo" />
+                    </svg></span><span>focus<span class="brand__dot">.</span></span></a>
+            <button class="theme-toggle" type="button" data-action="toggle-theme" aria-label="Тёмная тема"
+                aria-pressed="false" title="Сменить тему">
+                <span class="theme-toggle__thumb"></span><svg class="icon theme-toggle__sun" aria-hidden="true">
+                    <use href="#i-sun" />
+                </svg><svg class="icon theme-toggle__moon" aria-hidden="true">
+                    <use href="#i-moon" />
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main class="container main" id="main">
+        <div class="page-heading">
+            <div>
+                <h1>Мои задачи<span class="brand__dot">.</span></h1>
+                <p>Один шаг за раз. Всё важное в одном месте.</p>
+            </div>
+            <div class="date-pill"><svg class="icon" aria-hidden="true">
+                    <use href="#i-calendar" />
+                </svg><time datetime="2026-12-15" data-current-date>Вторник, 15 декабря</time></div>
+        </div>
+        <section class="overview" aria-label="Статистика задач">
+            <article class="stat-card">
+                <div class="stat-card__top"><span>Всего задач</span><span
+                        class="stat-card__icon stat-card__icon--neutral"><svg class="icon" aria-hidden="true">
+                            <use href="#i-grid" />
+                        </svg></span></div><strong class="stat-card__value" data-stat="total">6</strong><span
+                    class="stat-card__hint">В списке</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card__top"><span>Активные</span><span
+                        class="stat-card__icon stat-card__icon--active"><svg class="icon" aria-hidden="true">
+                            <use href="#i-clock" />
+                        </svg></span></div><strong class="stat-card__value" data-stat="active">4</strong><span
+                    class="stat-card__hint">Ожидают выполнения</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card__top"><span>Выполненные</span><span
+                        class="stat-card__icon stat-card__icon--success"><svg class="icon" aria-hidden="true">
+                            <use href="#i-check-circle" />
+                        </svg></span></div><strong class="stat-card__value" data-stat="completed">2</strong><span
+                    class="stat-card__hint">Уже готово</span>
+            </article>
+        </section>
+        <section class="panel todo-form" aria-labelledby="form-title">
+            <h2 id="form-title">Новая задача</h2>
+            <form class="todo-form__fields" data-task-form>
+                <input class="control" name="title" aria-label="Название задачи" placeholder="Что нужно сделать?"
+                    required>
+                <button class="button button--primary" type="submit"><svg class="icon" aria-hidden="true">
+                        <use href="#i-plus" />
+                    </svg> Добавить</button>
+            </form>
+            <p class="form-message" data-form-message role="alert" hidden></p>
+        </section>
+        <section class="panel tasks" aria-labelledby="tasks-title">
+            <div class="tasks__heading">
+                <h2 id="tasks-title">Список задач</h2><span class="tasks__count" data-visible-count aria-live="polite">6
+                    задач</span>
+            </div>
+            <div class="todo-filters">
+                <label class="search"><svg class="icon" aria-hidden="true">
+                        <use href="#i-search" />
+                    </svg><input class="control" type="search" data-search aria-label="Поиск задач"
+                        placeholder="Поиск по названию"></label>
+                <select class="control" data-user-filter aria-label="Пользователь">
+                    <option value="all">Все пользователи</option>
+                    <option value="1">Пользователь 1</option>
+                    <option value="2">Пользователь 2</option>
+                    <option value="3">Пользователь 3</option>
+                    <option value="4">Пользователь 4</option>
+                    <option value="5">Пользователь 5</option>
+                    <option value="6">Пользователь 6</option>
+                    <option value="7">Пользователь 7</option>
+                    <option value="8">Пользователь 8</option>
+                    <option value="9">Пользователь 9</option>
+                    <option value="10">Пользователь 10</option>
+                </select>
+                <div class="todo-filters__status" role="group" aria-label="Статус задач">
+                    <button type="button" data-filter="all" aria-pressed="true">Все</button>
+                    <button type="button" data-filter="active" aria-pressed="false">Активные</button>
+                    <button type="button" data-filter="completed" aria-pressed="false">Выполненные</button>
+                </div>
+                <select class="control" data-sort aria-label="Сортировка">
+                    <option value="id-asc">По ID ↑</option>
+                    <option value="id-desc">По ID ↓</option>
+                    <option value="title-asc">По названию А–Я</option>
+                    <option value="title-desc">По названию Я–А</option>
+                </select>
+            </div>
+            <!-- Демонстрационные задачи. После GET замените их результатом рендеринга. -->
+            <ul class="todo-list" data-task-list aria-label="Задачи">
+
+            </ul>
+            <div class="list-state" data-state="empty" role="status" hidden><svg class="icon" aria-hidden="true">
+                    <use href="#i-inbox" />
+                </svg><strong>Задач нет</strong>
+                <p>Добавьте задачу или измените фильтры.</p>
+            </div>
+            <div class="list-state" data-state="loading" role="status" hidden><span class="spinner"
+                    aria-hidden="true"></span><strong>Загрузка задач…</strong>
+                <p>Получаем данные с сервера.</p>
+            </div>
+            <div class="list-state list-state--error" data-state="error" hidden><svg class="icon" aria-hidden="true">
+                    <use href="#i-alert" />
+                </svg><strong role="alert">Не удалось загрузить задачи</strong>
+                <p>Проверьте подключение и попробуйте снова.</p><button class="button button--secondary" type="button"
+                    data-action="retry">Повторить</button>
+            </div>
+            <div class="tasks__footer"><span>Отмечайте выполненные задачи</span><button class="text-button"
+                    type="button" data-action="clear-completed">Удалить выполненные</button></div>
+        </section>
+        <footer class="footer">Focus / учебный Todo App <span>Mentory edu &copy;</span></footer>
+    </main>
+    <template id="todo-template">
+        <li class="todo-item" data-task-id="" data-user-id="" data-completed="false">
+            <input class="todo-check" type="checkbox" data-action="toggle-completed" aria-label="Статус задачи">
+            <div class="todo-item__body" data-task-body>
+                <p class="todo-item__title" data-task-title></p>
+                <p class="todo-item__meta">#1<span data-task-id-label></span><span aria-hidden="true"> ·
+                    </span>Пользователь 1<span data-task-user></span></p>
+            </div>
+            <div class="todo-item__actions" data-task-actions>
+                <button class="icon-button" type="button" data-action="edit" aria-label="Редактировать задачу"
+                    title="Редактировать"><svg class="icon" aria-hidden="true">
+                        <use href="#i-edit" />
+                    </svg></button>
+                <button class="icon-button icon-button--danger" type="button" data-action="delete"
+                    aria-label="Удалить задачу" title="Удалить"><svg class="icon" aria-hidden="true">
+                        <use href="#i-trash" />
+                    </svg></button>
+            </div>
+            <form class="todo-item__editor" data-edit-form hidden>
+                <input class="control" name="title" aria-label="Новое название задачи" required>
+                <div class="todo-item__editor-actions">
+                    <button class="button button--primary" type="submit">Сохранить</button>
+                    <button class="button button--secondary" type="button" data-action="cancel-edit">Отмена</button>
+                </div>
+            </form>
+        </li>
+    </template>
+</body>
+
+</html>

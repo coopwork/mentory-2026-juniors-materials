@@ -1,0 +1,11 @@
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; font-size: var(--text-xs); line-height: 1.4; font-weight: 600; white-space: nowrap; }
+.category-dot, .priority-dot { display: inline-block; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: currentColor; }
+.category-dot--work { color: var(--work); }
+.category-dot--personal { color: var(--personal); }
+.category-dot--study { color: var(--study); }
+.badge--work { color: var(--work); background: var(--work-soft); }
+.badge--personal { color: var(--personal); background: var(--personal-soft); }
+.badge--study { color: var(--study); background: var(--study-soft); }
+.badge--high { color: var(--danger); background: var(--danger-soft); }
+.badge--medium { color: var(--warning); background: var(--warning-soft); }
+.badge--low { color: var(--success); background: var(--success-soft); }
