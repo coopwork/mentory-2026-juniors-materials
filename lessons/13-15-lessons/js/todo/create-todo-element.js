@@ -1,19 +1,40 @@
 import { createElement } from "../utils/create-element.js";
+import { createTodoRequest } from "./api.js";
+import { todos_list } from "./index.js";
+import { updateTodoDashboard } from "./todo-dashboard.js";
 
-let MOCK_ID = 332523;
 
-export function listenCreateTodoForm(form) {
-  form.addEventListener('submit', (event) => {
+export function listenCreateTodoForm(form, updateTodos) {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const { value } = event.target.title;
 
-    const todoElement = createTodoElement({
-      task_id: MOCK_ID++,
-      is_completed: false,
-      user_id: 1,
+    const newTodo = {
+      completed: false,
+      userId: 1,
       title: value,
-    });
+    }
+
+    const result = await createTodoRequest(newTodo)
+
+    const todoElement = createTodoElement(
+      {
+        id: result.id,
+        is_completed: result.completed,
+        user_id: result.userId,
+        title: result.title,
+      }
+    );
+
+    const updatedTodos = [
+      ...todos_list,
+      result
+    ];
+
+    updateTodos(updatedTodos);
+
+    updateTodoDashboard(updatedTodos);
 
     document.querySelector('.todo-list').prepend(todoElement);
 

@@ -1,4 +1,0 @@
-.todo-form { padding: 20px; margin-bottom: 18px; }
-.todo-form h2 { margin-bottom: 12px; }
-.todo-form__fields { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
-@media (max-width: 390px) { .todo-form__fields { grid-template-columns: 1fr; } }

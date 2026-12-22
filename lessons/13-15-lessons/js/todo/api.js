@@ -4,11 +4,20 @@ export async function getTodosRequest() {
   return response;
 }
 
+export async function createTodoRequest(data) {
+  const body = JSON.stringify(data);
+  const response = await fetch(`https://jsonplaceholder.typicode.com/todos`, {
+    method: 'POST',
+    body,
+  }).then((res) => res.json());
+  return { ...data, ...response };
+}
+
 export async function deleteTodoRequest(id) {
   const response = await fetch(`https://jsonplaceholder.typicode.com/todos/${id}`, {
     method: 'DELETE'
   }).then((res) => res.json());
-  return response;
+  return response?.data ?? id;
 }
 
 

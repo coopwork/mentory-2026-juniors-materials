@@ -1,7 +1,0 @@
-/* Нативный checkbox сохраняет клавиатурное управление и checked. */
-.todo-check { appearance: none; display: grid; place-items: center; flex: 0 0 24px; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--border-control); border-radius: 8px; background: var(--surface); cursor: pointer; transition: background var(--transition), border-color var(--transition), transform var(--transition); }
-.todo-check::after { content: ''; width: 11px; height: 6px; border-left: 2px solid var(--on-accent); border-bottom: 2px solid var(--on-accent); transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform 260ms cubic-bezier(.2,1.7,.4,1); }
-.todo-check:hover { border-color: var(--accent); }
-.todo-check:checked { background: var(--accent); border-color: var(--accent); }
-.todo-check:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
-.todo-check:active { transform: scale(.9); }
