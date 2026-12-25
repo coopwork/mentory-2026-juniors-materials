@@ -1,6 +1,8 @@
 import { getTodosRequest } from './api.js';
 import { createTodoElement, listenCreateTodoForm } from './create-todo-element.js';
 import { deleteAllComplitedTodos, deleteTodo } from './delete-todo-element.js';
+import { filterTodos } from './filter-todos.js';
+import { renderTodos } from './render-todo.js';
 import { updateTodoDashboard } from './todo-dashboard.js';
 import { updateTodoElement } from './update-todo-element.js';
 
@@ -21,21 +23,14 @@ export async function initTodo() {
 
   todo_panels.forEach((todo_panel_element) => {
 
-    const todo_list = todo_panel_element.querySelector('.todo-list[data-task-list]');
-    todos_list?.forEach((todo) => {
-      const element = createTodoElement({
-        task_id: todo.id,
-        user_id: todo.userId,
-        title: todo.title,
-        is_completed: todo.completed,
-      })
-      todo_list.append(element)
-    });
+    const todo_list_element = todo_panel_element.querySelector('.todo-list[data-task-list]');
+    
+    filterTodos(todo_list_element);
 
     todo_panel_element.addEventListener('click', async (event) => {
       const clickedElement = event.target;
 
-      updateTodoElement(event, todos_list);
+      updateTodoElement(event, updateTodos);
       todos_list = await deleteTodo(event);
       todos_list = await deleteAllComplitedTodos(event, todo_panel_element);
 
